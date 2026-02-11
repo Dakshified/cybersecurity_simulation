@@ -1,0 +1,129 @@
+:root {
+  /* --- CALM CYBER INTELLIGENCE PALETTE --- */
+  --bg-deep: #0f1115;
+  /* Deep Charcoal/Blue - NOT Black */
+  --bg-subtle: #16181d;
+  /* Slightly lighter structural background */
+  --bg-card: #1c1f26;
+  /* Solid, calm card background */
+  --bg-card-hover: #232730;
+
+  /* Borders - Subtle & refined */
+  --border-subtle: #2d313a;
+  --border-highlight: #3b82f6;
+  /* Controlled Blue focus */
+
+  /* Accents - Single Dominant Teal */
+  --accent-primary: #0ea5e9;
+  /* Sky/Cyan - Professional & Clear */
+  --accent-secondary: #64748b;
+  /* Slate - For secondary UI */
+
+  /* Status - Muted but clear */
+  --status-success: #10b981;
+  /* Emerald */
+  --status-warning: #f59e0b;
+  /* Amber */
+  --status-danger: #ef4444;
+  /* Red */
+
+  /* Text - High Legibility */
+  --text-primary: #f1f5f9;
+  /* White-ish */
+  --text-secondary: #94a3b8;
+  /* Slate 400 */
+  --text-muted: #64748b;
+  /* Slate 500 */
+
+  /* UI Config */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Back to clean Sans */
+  --font-mono: 'JetBrains Mono', monospace;
+  /* Code/Data only */
+
+  /* Shadows - Soft & Deep (No Glows) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-active: 0 0 0 2px rgba(14, 165, 233, 0.2);
+
+  /* Neon Accents for Visual Consequence */
+  --neon-green: #05ffa1;
+  --neon-pink: #ff003c;
+  --neon-red: #ff0000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Very subtle professional gradient */
+  background-image: radial-gradient(circle at 50% 0%, #1c2230 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Removed Scanlines - Too noisy */
+body::after {
+  display: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  /* Tighter, modern tracking */
+  text-transform: none;
+  /* Remove aggressive uppercase */
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+/* Scrollbar - Minimal */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Utilities */
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.text-dim {
+  color: var(--text-muted);
+}
+
+/* Utility - Glass Panel (Optional, kept for compatibility but toned down) */
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}

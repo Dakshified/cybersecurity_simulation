@@ -1,0 +1,112 @@
+.url-checker-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: var(--spacing-lg);
+    max-width: 600px;
+    width: 100%;
+}
+
+.url-checker-container h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-cyan);
+}
+
+.input-group {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.input-group input {
+    flex: 1;
+    background: var(--bg-dark);
+    border: 1px solid var(--text-secondary);
+    color: var(--text-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 5px rgba(0, 243, 255, 0.3);
+}
+
+.analyze-btn {
+    background: var(--accent-cyan);
+    color: var(--bg-dark);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 var(--spacing-md);
+    border-radius: 4px;
+}
+
+.analyze-btn:hover {
+    background: #00c4cf;
+}
+
+.result-card {
+    padding: var(--spacing-md);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    border-left: 4px solid transparent;
+    animation: slideDown 0.3s ease-out;
+}
+
+.result-card.safe {
+    border-color: var(--status-safe);
+}
+
+.result-card.warning {
+    border-color: var(--status-warning);
+}
+
+.result-card.danger {
+    border-color: var(--status-danger);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.reasons-list {
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+.reasons-list li {
+    margin-bottom: 4px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.reasons-list li::before {
+    content: "•";
+    color: var(--accent-red);
+    position: absolute;
+    left: 0;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

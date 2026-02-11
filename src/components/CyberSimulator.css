@@ -1,0 +1,562 @@
+/* --- SIMULATOR CONTAINER --- */
+.simulator-container {
+    background: var(--bg-card);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 650px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(0, 0, 0, 0.2);
+    position: relative;
+    backdrop-filter: blur(20px);
+}
+
+.simulator-header {
+    padding: 1rem 1.5rem;
+    background: rgba(10, 10, 20, 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 10;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.badge.easy {
+    background: var(--neon-green);
+    box-shadow: 0 0 10px rgba(5, 255, 161, 0.4);
+}
+
+.badge.medium {
+    background: var(--neon-yellow);
+    box-shadow: 0 0 10px rgba(252, 238, 10, 0.4);
+}
+
+.badge.hard {
+    background: var(--neon-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.4);
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background: var(--neon-pink);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.device-frame {
+    flex: 1;
+    background: #f0f2f5;
+    /* Neutral mobile-like background */
+    color: #333;
+    overflow-y: auto;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- EMAIL CLIENT --- */
+.email-client {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+}
+
+.email-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: #fff;
+}
+
+.sender-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sender-info {
+    flex: 1;
+}
+
+.sender-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+}
+
+.email-subject {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+.email-body {
+    padding: 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #2c3e50;
+}
+
+.malicious-link-btn {
+    background: #0078d4;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    margin-top: 2rem;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 120, 212, 0.3);
+    transition: transform 0.2s;
+}
+
+.malicious-link-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 120, 212, 0.4);
+}
+
+/* --- SMS CLIENT --- */
+.sms-client {
+    background: #ffffff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.sms-header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.sms-header small {
+    font-size: 0.8rem;
+    color: #888;
+    font-weight: normal;
+    margin-top: 2px;
+}
+
+.sms-bubble {
+    margin: 1rem;
+    max-width: 85%;
+    padding: 16px;
+    border-radius: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.sms-bubble.received {
+    align-self: flex-start;
+    background: #f2f2f7;
+    border-bottom-left-radius: 4px;
+    color: #000;
+}
+
+.sms-link {
+    color: #007aff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 122, 255, 0.3);
+    font-weight: 500;
+    word-break: break-all;
+}
+
+/* --- BROWSER CLIENT --- */
+.browser-client {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.browser-bar {
+    background: #f8f9fa;
+    padding: 10px 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid #e9ecef;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.fake-url-bar {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ced4da;
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: #495057;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.browser-content {
+    flex: 1;
+    padding: 3rem;
+    text-align: center;
+    background: linear-gradient(to bottom, #fff, #f8f9fa);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.primary-action-btn {
+    background: linear-gradient(135deg, #0061f2 0%, #00c6f9 100%);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    box-shadow: 0 10px 20px rgba(0, 198, 249, 0.3);
+    transition: transform 0.2s;
+}
+
+.primary-action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 198, 249, 0.4);
+}
+
+/* --- ACTION BAR --- */
+.action-bar {
+    padding: 1.5rem;
+    background: rgba(19, 19, 31, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+.hint-text {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.decision-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.action-btn.report {
+    background: rgba(255, 165, 0, 0.15);
+    color: #ffaa00;
+    border: 1px solid rgba(255, 165, 0, 0.3);
+}
+
+.action-btn.report:hover {
+    background: #ffaa00;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+}
+
+.action-btn.ignore {
+    background: rgba(255, 255, 255, 0.05);
+    color: #aaa;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-btn.ignore:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* --- UPI APP --- */
+.upi-app {
+    height: 100%;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', sans-serif;
+}
+
+.upi-header {
+    background: #1a73e8;
+    color: white;
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.upi-body {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    margin: 1rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.upi-profile .avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%);
+    color: white;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 5px 15px rgba(255, 94, 98, 0.3);
+}
+
+.upi-profile h3 {
+    margin: 0 0 5px;
+    font-size: 1.5rem;
+    color: #202124;
+}
+
+.upi-id {
+    color: #5f6368;
+    font-size: 1rem;
+    background: #f1f3f4;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.upi-amount {
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.upi-amount h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    color: #202124;
+    font-weight: 400;
+}
+
+.upi-pay-btn {
+    background: linear-gradient(to right, #1a73e8, #4285f4);
+    color: white;
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-top: auto;
+    box-shadow: 0 5px 20px rgba(26, 115, 232, 0.3);
+    transition: transform 0.2s;
+}
+
+.upi-pay-btn:active {
+    transform: scale(0.98);
+}
+
+/* --- LOTTERY POPUP --- */
+.lottery-app {
+    height: 100%;
+    background: radial-gradient(circle, #ff9a9e 0%, #fad0c4 99%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.lottery-popup {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    border: 2px solid white;
+    max-width: 400px;
+    animation: popup 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 2;
+}
+
+.confetti {
+    font-size: 50px;
+    margin-bottom: 1rem;
+    display: block;
+    animation: shake 2s infinite;
+}
+
+.prize-box {
+    background: linear-gradient(135deg, #fff0f5 0%, #fff 100%);
+    border: 2px dashed #ff0080;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 12px;
+}
+
+.lottery-claim-btn {
+    background: linear-gradient(45deg, #ff0080, #ff8c00);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 25px rgba(255, 0, 128, 0.5);
+    animation: pulse-btn 1.5s infinite;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- SOCIAL LOGIN --- */
+.social-app {
+    height: 100%;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-login-box {
+    background: white;
+    padding: 3rem;
+    border: 1px solid #dbdbdb;
+    text-align: center;
+    width: 380px;
+    border-radius: 1px;
+}
+
+.social-login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    font-size: 0.9rem;
+}
+
+.social-login-btn {
+    background: #0095f6;
+    color: white;
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 15px;
+}
+
+/* --- KYC FORM --- */
+.kyc-app {
+    height: 100%;
+    background: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-header {
+    background: #004d99;
+    color: white;
+    padding: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.kyc-body {
+    padding: 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.fake-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.kyc-submit-btn {
+    background: #004d99;
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.kyc-submit-btn:hover {
+    background: #003366;
+}
